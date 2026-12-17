@@ -70,6 +70,23 @@ kanzo
 
 看板会在 http://localhost:4242 打开。这就是全部配置：首次运行时会创建 `~/kanzo`，整个看板都存放在里面。
 
+### 从源码安装为 systemd 服务
+
+在 Linux 上可以运行仓库中的脚本，将 Kanzo 编译、安装并注册为当前用户的 systemd 守护进程：
+
+```sh
+chmod +x cmd/install-kanzo-systemd.sh
+./cmd/install-kanzo-systemd.sh install
+```
+
+脚本默认安装到 `~/.local/bin/kanzo`，数据目录为 `~/kanzo`，端口为 `4242`。可用环境变量修改：
+
+```sh
+KANZO_HOME="$HOME/.kanzo" KANZO_PORT=4300 ./cmd/install-kanzo-systemd.sh install
+```
+
+使用 `./cmd/install-kanzo-systemd.sh install --linger` 可以允许登录前启动；操作 `start`、`stop`、`restart`、`status` 或 `uninstall` 即可管理服务。日志通过 `journalctl --user -u kanzo` 查看。
+
 | 按键 | 作用 |
 | --- | --- |
 | `n` | 新建任务 |

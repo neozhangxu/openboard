@@ -70,6 +70,23 @@ kanzo
 
 The board opens at http://localhost:4242. That's all the setup there is: the first run creates `~/kanzo`, and the whole board lives in it.
 
+### Install from source as a systemd service
+
+On Linux, run the repository script to build Kanzo and register it as a systemd user daemon:
+
+```sh
+chmod +x cmd/install-kanzo-systemd.sh
+./cmd/install-kanzo-systemd.sh install
+```
+
+It defaults to `~/.local/bin/kanzo`, stores data in `~/kanzo`, and serves port `4242`. Configure these with environment variables:
+
+```sh
+KANZO_HOME="$HOME/.kanzo" KANZO_PORT=4300 ./cmd/install-kanzo-systemd.sh install
+```
+
+Use `install --linger` to start before login. The script also supports `start`, `stop`, `restart`, `status`, and `uninstall`. View logs with `journalctl --user -u kanzo`.
+
 | Key | Does |
 | --- | --- |
 | `n` | New task |
